@@ -1,0 +1,12 @@
+{
+  "/api/*": {
+    "target": "https://restcountries.com",
+    "secure": true,
+    "changeOrigin": true
+  },
+  "/weather/*": {
+    "target": "https://api.openweathermap.org",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

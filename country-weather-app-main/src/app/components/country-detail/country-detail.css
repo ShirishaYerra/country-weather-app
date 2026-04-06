@@ -1,0 +1,28 @@
+.detail-card {
+  max-width: 600px;
+  margin: 20px auto;
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.detail-card img {
+  display: block;
+  margin: 10px auto;
+  width: 150px;
+  border-radius: 5px;
+}
+
+.weather-card {
+  background-color: #e9f7fe;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.weather-card p {
+  margin: 5px 0;
+  font-weight: bold;
+}

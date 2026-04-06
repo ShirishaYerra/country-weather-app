@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="search-box">
+    <input
+      [(ngModel)]="searchText"
+      (input)="filterCountries()"
+      placeholder="Search countries by name"
+    />
+    <button (click)="search()">Search</button>
+  </div>
+
+  <div class="info" *ngIf="allCountries.length">
+    Loaded countries: {{ allCountries.length }}
+  </div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div class="country-grid">
+    <div
+      *ngFor="let c of countries"
+      class="country-card"
+      (click)="viewDetails(c)"
+      title="Click to view details"
+    >
+      <img [src]="c.flags.png" alt="{{ c.name.common }} flag" />
+      <div class="country-info">
+        <span>{{ c.name.common }}</span>
+        <small>{{ c.region }}</small>
+      </div>
+    </div>
+  </div>
+</div>

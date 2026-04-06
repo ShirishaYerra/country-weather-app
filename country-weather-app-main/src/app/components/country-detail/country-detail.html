@@ -1,0 +1,20 @@
+<div class="container">
+  <div *ngIf="loading && !country" class="loading">Loading country details...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="country as c" class="detail-card">
+    <h2>{{ c.name.common }}</h2>
+    <p>Capital: {{ c.capital?.[0] || 'N/A' }}</p>
+    <p>Population: {{ c.population | number }}</p>
+    <p>Region: {{ c.region || 'N/A' }}</p>
+    <p>Currency: {{ getCurrencyName() }} {{ getCurrencySymbol() }}</p>
+    <img [src]="c.flags.png" alt="flag" />
+  </div>
+
+  <div *ngIf="country && weatherLoading" class="loading">Loading weather...</div>
+
+  <div *ngIf="weather as w" class="weather-card">
+    <p>Temperature: {{ w.main?.temp || 'N/A' }} °C</p>
+    <p>Condition: {{ w.weather?.[0]?.description || 'N/A' }}</p>
+  </div>
+</div>
